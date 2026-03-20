@@ -1,4 +1,4 @@
-pfUI:RegisterSkin("Arena", "tbc", function ()
+pfUI:RegisterSkin("Arena", "vanilla:tbc", function ()
   StripTextures(ArenaFrame)
   CreateBackdrop(ArenaFrame, nil, nil, .75)
   CreateBackdropShadow(ArenaFrame)

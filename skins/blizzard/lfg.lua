@@ -1,4 +1,4 @@
-pfUI:RegisterSkin("Looking for group", "tbc", function ()
+pfUI:RegisterSkin("Looking for group", "vanilla:tbc", function ()
   local rawborder, border = GetBorderSize()
   local bpad = rawborder > 1 and border - GetPerfectPixel() or GetPerfectPixel()
 

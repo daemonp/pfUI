@@ -6,19 +6,38 @@ pfUI:RegisterModule("turtle-wow", "vanilla", function ()
   if C.unitframes.disable ~= "1" and GroupFrame then
     GroupFrame:UnregisterAllEvents()
     GroupFrame:Hide()
+    GroupFrame.Show = function() return end
     for i = 1, 8 do
       local cluster = _G["GroupClusterFrame"..i]
       if cluster then
         cluster:Hide()
         cluster.Show = function() return end
+        -- unregister events from member frames
+        for j = 1, 5 do
+          local member = _G["GroupClusterFrame"..i.."MemberFrame"..j]
+          if member then
+            member:UnregisterAllEvents()
+            member:Hide()
+          end
+        end
       end
     end
     if GroupPetsClusterFrame then
       GroupPetsClusterFrame:Hide()
       GroupPetsClusterFrame.Show = function() return end
     end
+    -- noop all Turtle_GroupUI functions that could re-show frames
     if GroupFrame_Toggle then
       GroupFrame_Toggle = function() return end
+    end
+    if GroupFrame_Update then
+      GroupFrame_Update = function() return end
+    end
+    if GroupFrame_UpdateLayout then
+      GroupFrame_UpdateLayout = function() return end
+    end
+    if GroupFrame_ToggleMovement then
+      GroupFrame_ToggleMovement = function() return end
     end
   end
 
