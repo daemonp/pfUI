@@ -2,6 +2,26 @@
 if not TargetHPText or not TargetHPPercText then return end
 
 pfUI:RegisterModule("turtle-wow", "vanilla", function ()
+  -- hide twow group/raid frames when pfUI unitframes are enabled
+  if C.unitframes.disable ~= "1" and GroupFrame then
+    GroupFrame:UnregisterAllEvents()
+    GroupFrame:Hide()
+    for i = 1, 8 do
+      local cluster = _G["GroupClusterFrame"..i]
+      if cluster then
+        cluster:Hide()
+        cluster.Show = function() return end
+      end
+    end
+    if GroupPetsClusterFrame then
+      GroupPetsClusterFrame:Hide()
+      GroupPetsClusterFrame.Show = function() return end
+    end
+    if GroupFrame_Toggle then
+      GroupFrame_Toggle = function() return end
+    end
+  end
+
   -- custom debuff durations
   L["debuffs"]["Hand of Reckoning"] = {[0]=3.0}
   L["debuffs"]['Insect Swarm'] = {[0]=18.0}
@@ -303,26 +323,27 @@ pfUI:RegisterModule("turtle-wow", "vanilla", function ()
         -- break if theres nothing left to do
         if initialized then return end
 
-        -- adjust ui positions
-        SkinTab(InspectFrameTab3)
-        InspectFrameTab3:ClearAllPoints()
-        InspectFrameTab3:SetPoint("LEFT", InspectFrameTab2, "RIGHT", GetBorderSize()*2 + 1, 0)
-        TWTalentFrameTab1:SetPoint("TOPLEFT", TWTalentFrameScrollFrame, "TOPLEFT", 2, TWTalentFrameTab1:GetHeight() + 4)
+        -- skin inspect arena frame
+        if InspectArenaFrame then
+          StripTextures(InspectArenaFrame)
+        end
 
-        -- reload text position
-        InspectFrameTab3:Hide()
-        InspectFrameTab3:Show()
-
-        -- skin inspect window elements
+        -- skin inspect talent frame elements
         StripTextures(InspectTalentsFrame)
-        StripTextures(TWTalentFrameScrollFrame)
-        SkinScrollbar(TWTalentFrameScrollFrameScrollBar)
+        if TWTalentFrameScrollFrame then
+          StripTextures(TWTalentFrameScrollFrame)
+          SkinScrollbar(TWTalentFrameScrollFrameScrollBar)
+        end
+        if TWTalentFrameTab1 then
+          TWTalentFrameTab1:SetPoint("TOPLEFT", TWTalentFrameScrollFrame, "TOPLEFT", 2, TWTalentFrameTab1:GetHeight() + 4)
+        end
         for i = 1, 3 do
-          SkinTab(_G["TWTalentFrameTab"..i])
+          local tab = _G["TWTalentFrameTab"..i]
+          if tab then SkinTab(tab) end
         end
 
         -- skin each talent button
-        for i = 1, MAX_NUM_TALENTS do
+        for i = 1, (MAX_NUM_TALENTS or 20) do
           local talent = _G["TWTalentFrameTalent" .. i]
           if talent then
             StripTextures(talent)

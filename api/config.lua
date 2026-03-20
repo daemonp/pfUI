@@ -377,6 +377,18 @@ function pfUI:LoadConfig()
   pfUI:UpdateConfig("unitframes", "grouppet",    "glowcombat",       "0")
   pfUI:UpdateConfig("unitframes", "grouppet",    "txthpright",       "healthperc")
 
+  pfUI:UpdateConfig("unitframes", "raidpet",     "portrait",         "off")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "width",            "50")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "height",           "14")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "pheight",          "0")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "buffs",            "off")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "buffsize",         "16")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "debuffs",          "off")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "debuffsize",       "16")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "faderange",        "1")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "glowcombat",       "0")
+  pfUI:UpdateConfig("unitframes", "raidpet",     "txthpright",       "healthperc")
+
   pfUI:UpdateConfig("unitframes", "raid",        "portrait",         "off")
   pfUI:UpdateConfig("unitframes", "raid",        "width",            "50")
   pfUI:UpdateConfig("unitframes", "raid",        "height",           "26")
@@ -450,7 +462,7 @@ function pfUI:LoadConfig()
   pfUI:UpdateConfig("unitframes", "ptarget",     "txthpright",       "none")
   pfUI:UpdateConfig("unitframes", "ptarget",     "overhealperc",     "10")
 
-  local ufs = { "player", "target", "focus", "focustarget", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
+  local ufs = { "player", "target", "focus", "focustarget", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
   for _, unit in pairs(ufs) do
     pfUI:UpdateConfig("unitframes", unit,      "visible",          "1")
     pfUI:UpdateConfig("unitframes", unit,      "showPVP",          "0")
@@ -1053,7 +1065,7 @@ function pfUI:MigrateConfig()
 
   -- migrating old to new unitframe texts (> 3.0.0)
   if checkversion(3, 0, 0) then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback" }
 
     for _, unitframe in pairs(unitframes) do
       if pfUI_config.unitframes[unitframe].txtleft then
@@ -1099,7 +1111,7 @@ function pfUI:MigrateConfig()
 
   -- migrating legacy buff/debuff naming (> 3.5.0)
   if checkversion(3, 5, 0) then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback" }
 
     for _, unitframe in pairs(unitframes) do
       local entry = pfUI_config.unitframes[unitframe]
@@ -1151,7 +1163,7 @@ function pfUI:MigrateConfig()
 
   -- migrate buff/debuff position settings (> 3.19)
   if checkversion(3, 19, 0) then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback" }
 
     for _, unitframe in pairs(unitframes) do
       local entry = pfUI_config.unitframes[unitframe]
@@ -1292,7 +1304,7 @@ function pfUI:MigrateConfig()
 
   -- migrate dispell indicators into seperate options (> 4.6.1)
   if checkversion(4, 6, 1) and pfUI_config.unitframes.debuffs_class then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
     for _, unitframe in pairs(unitframes) do
       pfUI_config.unitframes[unitframe].debuff_ind_class = pfUI_config.unitframes.debuffs_class
     end
@@ -1301,7 +1313,7 @@ function pfUI:MigrateConfig()
 
   -- migrate buff indicators into seperate options (> 4.6.2)
   if checkversion(4, 6, 2) and pfUI_config.unitframes.show_hots then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
     local options = { "show_hots", "all_hots", "show_procs", "show_totems", "all_procs", "indicator_time", "indicator_stacks", "indicator_size" }
 
     for _, unitframe in pairs(unitframes) do
@@ -1317,7 +1329,7 @@ function pfUI:MigrateConfig()
 
   -- use same powerbar texture as for health (> 5.2.10)
   if checkversion(5, 2, 10) then
-    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
+    local unitframes = { "player", "target", "focus", "group", "grouptarget", "grouppet", "raid", "raidpet", "ttarget", "pet", "ptarget", "fallback", "tttarget" }
     for _, unitframe in pairs(unitframes) do
       pfUI_config.unitframes[unitframe].pbartexture = pfUI_config.unitframes[unitframe].bartexture
     end

@@ -7,7 +7,7 @@ pfUI:RegisterSkin("Game Menu", "vanilla:tbc", function ()
   if pfUI.expansion == 'tbc' then
     GameMenuFrame:SetHeight(GameMenuFrame:GetHeight() + 10)
   elseif pfUI.expansion == 'vanilla' then
-    GameMenuFrame:SetHeight(GameMenuFrame:GetHeight() + 6)
+    GameMenuFrame:SetHeight(GameMenuFrame:GetHeight() + 22)
   end
 
   local title = GetNoNameObject(GameMenuFrame, "FontString", "ARTWORK", MAIN_MENU)
@@ -17,7 +17,6 @@ pfUI:RegisterSkin("Game Menu", "vanilla:tbc", function ()
   title:SetFont(pfUI.font_default, C.global.font_size + 2, "OUTLINE")
 
   local pfUIButton = CreateFrame("Button", "GameMenuButtonPFUI", GameMenuFrame, "GameMenuButtonTemplate")
-  pfUIButton:SetPoint("TOP", 0, -10)
   pfUIButton:SetText(T["|cff33ffccpf|cffffffffUI|cffcccccc Config"])
   pfUIButton:SetScript("OnClick", function()
     pfUI.gui:Show()
@@ -25,10 +24,17 @@ pfUI:RegisterSkin("Game Menu", "vanilla:tbc", function ()
   end)
   SkinButton(pfUIButton)
 
-  local point, relativeTo, relativePoint, xOffset, yOffset = GameMenuButtonOptions:GetPoint()
-  GameMenuButtonOptions:SetPoint(point, relativeTo, relativePoint, xOffset, yOffset - 22)
+  -- anchor pfUI button at the top, shift everything else down
+  pfUIButton:SetPoint("TOP", 0, -10)
+  if GameMenuButtonShop then
+    GameMenuButtonShop:SetPoint("CENTER", GameMenuFrame, "TOP", 0, -64)
+  else
+    local point, relativeTo, relativePoint, xOffset, yOffset = GameMenuButtonOptions:GetPoint()
+    GameMenuButtonOptions:SetPoint(point, relativeTo, relativePoint, xOffset, yOffset - 22)
+  end
 
   local buttons = {
+    GameMenuButtonShop,
     GameMenuButtonOptions,
     GameMenuButtonSoundOptions,
     GameMenuButtonUIOptions,

@@ -65,6 +65,72 @@ pfUI:RegisterModule("raid", "vanilla:tbc", function ()
 
   pfUI.uf.raid:UpdateConfig()
 
+  -- raid pet cluster
+  if C.unitframes.raidpet.visible == "1" then
+    local maxpets = maxraid
+    local petcluster = CreateFrame("Frame", "pfRaidPetCluster", UIParent)
+    petcluster:SetFrameLevel(20)
+    petcluster:SetWidth(120)
+    petcluster:SetHeight(10)
+    petcluster:SetPoint("BOTTOMLEFT", cluster, "TOPLEFT", 0, default_border*3)
+    UpdateMovable(petcluster)
+
+    pfUI.uf.raidpet = {}
+
+    for i=1, maxpets do
+      pfUI.uf.raidpet[i] = pfUI.uf:CreateUnitFrame("RaidPet", i, C.unitframes.raidpet, 0.5)
+      pfUI.uf.raidpet[i]:SetParent(petcluster)
+      pfUI.uf.raidpet[i]:SetFrameLevel(5)
+      pfUI.uf.raidpet[i]:UpdateConfig()
+      pfUI.uf.raidpet[i]:UpdateFrameSize()
+    end
+
+    function pfUI.uf.raidpet:UpdateConfig()
+      local rawborder, default_border = GetBorderSize("unitframes")
+      local width = pfUI.uf.raidpet[1]:GetWidth()+2*default_border
+      local height = pfUI.uf.raidpet[1]:GetHeight()+2*default_border
+      local padding = 1*GetPerfectPixel()
+      local cols = 8
+      local i = 1
+
+      for c=1, cols do for r=1, math.ceil(maxpets/cols) do
+        if pfUI.uf.raidpet[i] then
+          pfUI.uf.raidpet[i]:ClearAllPoints()
+          pfUI.uf.raidpet[i]:SetPoint("BOTTOMLEFT", (c-1)*(padding+width), (r-1)*(padding+height))
+          pfUI.uf.raidpet[i]:UpdateConfig()
+          pfUI.uf.raidpet[i]:UpdateFrameSize()
+        end
+        i = i + 1
+      end end
+    end
+
+    pfUI.uf.raidpet:UpdateConfig()
+
+    -- update raid pet assignments during roster refresh
+    pfUI.uf.raidpet.Update = function()
+      if not UnitInRaid("player") then return end
+
+      local petindex = 1
+      for i=1, GetNumRaidMembers() do
+        if UnitExists("raidpet"..i) and pfUI.uf.raidpet[petindex] then
+          pfUI.uf.raidpet[petindex].id = i
+          pfUI.uf.raidpet[petindex].label = "raidpet"
+          pfUI.uf.raidpet[petindex]:UpdateVisibility()
+          petindex = petindex + 1
+        end
+      end
+
+      -- hide unused pet frames
+      for i=petindex, maxpets do
+        if pfUI.uf.raidpet[i] then
+          pfUI.uf.raidpet[i].id = 0
+          pfUI.uf.raidpet[i].label = "raidpet"
+          pfUI.uf.raidpet[i]:Hide()
+        end
+      end
+    end
+  end
+
   local function SetRaidIndex(frame, id)
     frame.id = id
     frame.label = "raid"
@@ -84,6 +150,7 @@ pfUI:RegisterModule("raid", "vanilla:tbc", function ()
 
   pfUI.uf.raid:Hide()
   pfUI.uf.raid:RegisterEvent("RAID_ROSTER_UPDATE")
+  pfUI.uf.raid:RegisterEvent("UNIT_PET")
   pfUI.uf.raid:RegisterEvent("VARIABLES_LOADED")
   pfUI.uf.raid:SetScript("OnEvent", function() this:Show() end)
   pfUI.uf.raid:SetScript("OnUpdate", function()
@@ -132,6 +199,11 @@ pfUI:RegisterModule("raid", "vanilla:tbc", function ()
           end
         end
       end
+    end
+
+    -- update raid pet frames
+    if pfUI.uf.raidpet and pfUI.uf.raidpet.Update then
+      pfUI.uf.raidpet.Update()
     end
 
     -- rebuild unitmap after frame IDs are assigned

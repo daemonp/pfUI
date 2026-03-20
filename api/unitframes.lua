@@ -507,7 +507,7 @@ function pfUI.uf:UpdateVisibility()
 
   -- cache result of strsub to avoid repeating calls
   if not self.cache_raid then
-    if strsub(self:GetName(),0,6) == "pfRaid" then
+    if strsub(self:GetName(),0,6) == "pfRaid" and strsub(self:GetName(),7,7) ~= "P" then
       self.cache_raid = tonumber(strsub(self:GetName(),7,8))
     else
       self.cache_raid = 0
@@ -598,6 +598,11 @@ function pfUI.uf:UpdateVisibility()
       -- hide existing but too far away pet and pets of old group members
       if self.label == "partypet" then
         if not UnitIsVisible(unitstr) or not UnitExists("party" .. self.id) then
+          self:Hide()
+          return
+        end
+      elseif self.label == "raidpet" then
+        if not UnitExists(unitstr) then
           self:Hide()
           return
         end

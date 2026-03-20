@@ -59,8 +59,8 @@ pfUI:RegisterSkin("Inspect", "tbc", function ()
       StripTextures(InspectPaperDollFrame)
 
       EnableClickRotate(InspectModelFrame)
-      InspectModelRotateLeftButton:Hide()
-      InspectModelRotateRightButton:Hide()
+      if InspectModelRotateLeftButton then InspectModelRotateLeftButton:Hide() end
+      if InspectModelRotateRightButton then InspectModelRotateRightButton:Hide() end
 
       for _, slot in pairs(slots) do
         local frame = _G["Inspect"..slot]
@@ -153,13 +153,23 @@ pfUI:RegisterSkin("Inspect", "vanilla", function ()
     SkinTab(InspectFrameTab2)
     InspectFrameTab2:ClearAllPoints()
     InspectFrameTab2:SetPoint("LEFT", InspectFrameTab1, "RIGHT", border*2 + 1, 0)
+    if InspectFrameTab3 then
+      SkinTab(InspectFrameTab3)
+      InspectFrameTab3:ClearAllPoints()
+      InspectFrameTab3:SetPoint("LEFT", InspectFrameTab2, "RIGHT", border*2 + 1, 0)
+    end
+    if InspectFrameTab4 then
+      SkinTab(InspectFrameTab4)
+      InspectFrameTab4:ClearAllPoints()
+      InspectFrameTab4:SetPoint("LEFT", InspectFrameTab3, "RIGHT", border*2 + 1, 0)
+    end
 
     do -- Character Tab
       StripTextures(InspectPaperDollFrame)
 
       EnableClickRotate(InspectModelFrame)
-      InspectModelRotateLeftButton:Hide()
-      InspectModelRotateRightButton:Hide()
+      if InspectModelRotateLeftButton then InspectModelRotateLeftButton:Hide() end
+      if InspectModelRotateRightButton then InspectModelRotateRightButton:Hide() end
 
       for _, slot in pairs(slots) do
         local frame = _G["Inspect"..slot]

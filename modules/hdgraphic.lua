@@ -1,24 +1,35 @@
 pfUI:RegisterModule("hdgraphic", "vanilla", function ()
-  -- inject video settings to provide advanced slider values
-  _G.OptionsFrameSliders[3].maxValue = 15
-  local HookSetWorldDetail = SetWorldDetail
-  function _G.SetWorldDetail(arg)
-    HookSetWorldDetail((arg > 2 and 2 or arg))
+  -- extend options slider ranges for enhanced graphics
+  if GameOptions then
+    for _, category in ipairs(GameOptions) do
+      if category.options then
+        for _, option in ipairs(category.options) do
+          if option.cvar == "farclip" then
+            option.maxval = 1277
+            option.step = (1277 - option.minval) / 10
+          elseif option.cvar == "smallCull" then
+            option.maxval = 15
+            option.step = 1
+          end
+        end
+      end
+    end
+  end
 
-    if arg > 2 then
-      ConsoleExec("frillDensity " .. (arg+1)*16)
-      ConsoleExec("lodDist " .. 100+arg*10)
-      ConsoleExec("nearClip " .. arg*2/100)
-      ConsoleExec("maxLOD " .. arg)
-      ConsoleExec("footstepBias " .. arg/15)
-      ConsoleExec("DistCull " .. 500+arg*25.92)
+  local function ApplyHDSettings()
+    local detail = tonumber(GetCVar("smallCull")) or 0
+    if detail > 2 then
+      ConsoleExec("frillDensity " .. (detail + 1) * 16)
+      ConsoleExec("lodDist " .. 100 + detail * 10)
+      ConsoleExec("nearClip " .. detail * 2 / 100)
+      ConsoleExec("maxLOD " .. detail)
+      ConsoleExec("footstepBias " .. detail / 15)
+      ConsoleExec("DistCull " .. 500 + detail * 25.92)
 
-      -- static triggers
       ConsoleExec("SkyCloudLOD 1")
       ConsoleExec("mapObjLightLOD 2")
       ConsoleExec("texLodBias -1")
     else
-      -- defaults
       ConsoleExec("frillDensity 24")
       ConsoleExec("lodDist 100")
       ConsoleExec("nearClip 0.1")
@@ -32,9 +43,15 @@ pfUI:RegisterModule("hdgraphic", "vanilla", function ()
     end
   end
 
-  local HookGetWorldDetail = GetWorldDetail
-  function _G.GetWorldDetail(arg)
-    local frill = tonumber(GetCVar("frillDensity"))
-    return frill > 48 and frill/16-1 or HookGetWorldDetail()
+  -- apply on load
+  ApplyHDSettings()
+
+  -- reapply when environment detail changes via the options panel
+  local HookSetCVar = SetCVar
+  function _G.SetCVar(cvar, value, name)
+    HookSetCVar(cvar, value, name)
+    if cvar == "smallCull" then
+      ApplyHDSettings()
+    end
   end
 end)
