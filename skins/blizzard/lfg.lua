@@ -1,4 +1,5 @@
 pfUI:RegisterSkin("Looking for group", "vanilla:tbc", function ()
+  if not LFGParentFrame then return end
   local rawborder, border = GetBorderSize()
   local bpad = rawborder > 1 and border - GetPerfectPixel() or GetPerfectPixel()
 

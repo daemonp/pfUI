@@ -660,10 +660,10 @@ function pfUI.api.SkinButton(button, cr, cg, cb, icon, disableHighlight)
     cr, cg, cb = color.r , color.g, color.b
   end
   pfUI.api.CreateBackdrop(b, nil, true)
-  b:SetNormalTexture("")
-  b:SetHighlightTexture("")
-  b:SetPushedTexture("")
-  b:SetDisabledTexture("")
+  if b.SetNormalTexture then b:SetNormalTexture("") end
+  if b.SetHighlightTexture then b:SetHighlightTexture("") end
+  if b.SetPushedTexture then b:SetPushedTexture("") end
+  if b.SetDisabledTexture then b:SetDisabledTexture("") end
 
   if b.SetCheckedTexture and b:GetCheckedTexture() then
     b:GetCheckedTexture():SetTexture(cr, cg, cb, .25)
@@ -675,10 +675,10 @@ function pfUI.api.SkinButton(button, cr, cg, cb, icon, disableHighlight)
 
   if icon then
     HandleIcon(b, icon)
-    b:SetPushedTexture(nil)
+    if b.SetPushedTexture then b:SetPushedTexture(nil) end
   end
 
-  b:SetFont(pfUI.font_default, pfUI_config.global.font_size, "OUTLINE")
+  if b.SetFont then b:SetFont(pfUI.font_default, pfUI_config.global.font_size, "OUTLINE") end
 
   b.LockHighlight = function()
     b:SetBackdropBorderColor(cr,cg,cb,1)

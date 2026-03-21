@@ -12,8 +12,10 @@ pfUI:RegisterSkin("Arena", "vanilla:tbc", function ()
 
   ArenaFrame:DisableDrawLayer("BACKGROUND")
 
-  ArenaFrameFrameLabel:ClearAllPoints()
-  ArenaFrameFrameLabel:SetPoint("TOP", TabardFrame.backdrop, "TOP", 0, -10)
+  if ArenaFrameFrameLabel then
+    ArenaFrameFrameLabel:ClearAllPoints()
+    ArenaFrameFrameLabel:SetPoint("TOP", TabardFrame.backdrop, "TOP", 0, -10)
+  end
 
   ArenaFrame.zones_bg = CreateFrame("Frame", "ArenaFrameZonesBackground", ArenaFrame)
   CreateBackdrop(ArenaFrame.zones_bg, nil, nil, .7)
@@ -30,13 +32,19 @@ pfUI:RegisterSkin("Arena", "vanilla:tbc", function ()
   ArenaFrame.tex2:SetPoint("LEFT", ArenaFrame.tex1, "RIGHT", 0, 0)
   ArenaFrame.tex2:SetHeight(240)
 
-  ArenaFrameNameHeader:ClearAllPoints()
-  ArenaFrameNameHeader:SetPoint("BOTTOMLEFT", ArenaFrameDivider, "TOPLEFT", 14, 70)
+  if ArenaFrameNameHeader then
+    ArenaFrameNameHeader:ClearAllPoints()
+    ArenaFrameNameHeader:SetPoint("BOTTOMLEFT", ArenaFrameDivider, "TOPLEFT", 14, 70)
+  end
   local shift = 28
-  ArenaZone1:ClearAllPoints()
-  ArenaZone1:SetPoint("TOPLEFT", ArenaFrame, "TOPLEFT", 23, -79 - shift)
-  ArenaZone4:ClearAllPoints()
-  ArenaZone4:SetPoint("TOPLEFT", ArenaZone3, "TOPLEFT", 0, -85 + shift)
+  if ArenaZone1 then
+    ArenaZone1:ClearAllPoints()
+    ArenaZone1:SetPoint("TOPLEFT", ArenaFrame, "TOPLEFT", 23, -79 - shift)
+  end
+  if ArenaZone4 then
+    ArenaZone4:ClearAllPoints()
+    ArenaZone4:SetPoint("TOPLEFT", ArenaZone3, "TOPLEFT", 0, -85 + shift)
+  end
 
   ArenaFrame.textbox = CreateFrame("Frame", "ArenaFrameTextBox", ArenaFrame)
   ArenaFrame.textbox:SetWidth(324)
@@ -44,12 +52,14 @@ pfUI:RegisterSkin("Arena", "vanilla:tbc", function ()
   CreateBackdrop(ArenaFrame.textbox)
   ArenaFrame.textbox:SetPoint("BOTTOM", ArenaFrame.backdrop, "BOTTOM", 0, 36)
 
-  ArenaFrameZoneDescription:SetFontObject(GameFontWhite)
-  ArenaFrameZoneDescription:ClearAllPoints()
-  ArenaFrameZoneDescription:SetPoint("TOPLEFT", ArenaFrame.textbox, "TOPLEFT", 4, -4)
-  ArenaFrameZoneDescription:SetPoint("BOTTOMRIGHT", ArenaFrame.textbox, "BOTTOMRIGHT", -4, 4)
+  if ArenaFrameZoneDescription then
+    ArenaFrameZoneDescription:SetFontObject(GameFontWhite)
+    ArenaFrameZoneDescription:ClearAllPoints()
+    ArenaFrameZoneDescription:SetPoint("TOPLEFT", ArenaFrame.textbox, "TOPLEFT", 4, -4)
+    ArenaFrameZoneDescription:SetPoint("BOTTOMRIGHT", ArenaFrame.textbox, "BOTTOMRIGHT", -4, 4)
+  end
 
-  SkinButton(ArenaFrameCancelButton)
-  SkinButton(ArenaFrameJoinButton)
-  SkinButton(ArenaFrameGroupJoinButton)
+  if ArenaFrameCancelButton then SkinButton(ArenaFrameCancelButton) end
+  if ArenaFrameJoinButton then SkinButton(ArenaFrameJoinButton) end
+  if ArenaFrameGroupJoinButton then SkinButton(ArenaFrameGroupJoinButton) end
 end)

@@ -24,7 +24,7 @@ pfUI:RegisterSkin("Arena Registrar", "vanilla:tbc", function ()
     SkinButton(ArenaRegistrarFrameCancelButton)
     SkinButton(ArenaRegistrarFramePurchaseButton)
 
-    ArenaRegistrarCostLabel:SetFontObject("GameFontWhite")
+    if ArenaRegistrarCostLabel then ArenaRegistrarCostLabel:SetFontObject("GameFontWhite") end
     ArenaRegistrarFrameEditBox:DisableDrawLayer("BACKGROUND")
     CreateBackdrop(ArenaRegistrarFrameEditBox, nil, nil, 1)
     ArenaRegistrarFrameEditBox:SetHeight(16)
@@ -36,7 +36,7 @@ pfUI:RegisterSkin("Arena Registrar", "vanilla:tbc", function ()
     bg:SetPoint("BOTTOMRIGHT", -40, 100)
   end
 
-  do -- PVPBannerFrame
+  if PVPBannerFrame then do -- PVPBannerFrame
     StripTextures(PVPBannerFrame)
     CreateBackdrop(PVPBannerFrame, nil, nil, .75)
     CreateBackdropShadow(PVPBannerFrame)
@@ -115,5 +115,5 @@ pfUI:RegisterSkin("Arena Registrar", "vanilla:tbc", function ()
     SkinButton(PVPBannerFrameAcceptButton)
     PVPBannerFrameAcceptButton:ClearAllPoints()
     PVPBannerFrameAcceptButton:SetPoint("RIGHT", PVPBannerFrameCancelButton, "LEFT", -2*bpad, 0)
-  end
+  end end -- PVPBannerFrame
 end)
